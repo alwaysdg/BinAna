@@ -8,15 +8,11 @@ import (
 	"strings"
 )
 
-// stringHit is one printable run. Offset is a file offset, unless the
-// section is compressed: then it is an offset into the uncompressed bytes.
 type stringHit struct {
 	Offset uint64
 	Text   string
 }
 
-// extractStrings returns runs of printable ASCII (space through tilde)
-// that are at least min bytes long. A string may run to the end of data.
 func extractStrings(data []byte, min int) []stringHit {
 	var out []stringHit
 	start := -1
