@@ -1,6 +1,5 @@
-// Command binana prints a static analysis of an ELF binary:
+// Prints a static analysis of an ELF binary:
 // headers, symbols, libraries, strings, and a hex dump.
-// The file is parsed with the standard library package debug/elf.
 package main
 
 import (
@@ -15,10 +14,9 @@ import (
 const version = "1.0"
 
 const usageText = `BinAna reads an ELF binary and prints a static analysis.
-It only reads the file. It never executes it.
 
 Usage:
-  binana [<command>] [flags] <file>
+  ./binana [<command>] [flags] <file>
 
 The default command is info.
 
@@ -35,21 +33,17 @@ Commands:
   binana help [command]
   binana version
 
-A file whose name matches a command needs a path, for example ./info.
-
 Examples:
-  binana program
-  binana sections program
-  binana strings -min 6 program
-  binana hex -n 64 -section .text program
-
-Exit status is 0 on success, 1 on an error, and 2 when the command line is wrong.
+  ./binana bin
+  ./binana sections bin
+  ./binana strings -min 6 bin
+  ./binana hex -n 64 -section .text bin
 `
 
 var helpTopics = map[string]string{
 	"info": `Usage:
-  binana info <file>
-  binana <file>
+  ./binana info <file>
+  ./binana <file>
 
 Print the ELF header, the interpreter path, needed shared libraries,
 and hardening facts read from the headers:
@@ -97,7 +91,7 @@ Print shared libraries (DT_NEEDED) and imported symbols.
 	"strings": `Usage:
   binana strings [-min N] [-section name] <file>
 
-Print printable ASCII strings (bytes 0x20 through 0x7e) and the file
+Print ASCII strings (bytes 0x20 through 0x7e) and the file
 offset of each one. The whole file is scanned unless -section is set.
 Section names include the leading dot, for example .rodata.
 
