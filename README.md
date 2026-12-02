@@ -20,8 +20,8 @@ go build -o binana .
 `info` is the default command.
 
 ```
-binana /bin/ls
-binana all /bin/ls
+./binana /bin/ls
+./binana all /bin/ls
 ```
 
 | Command | Output |
