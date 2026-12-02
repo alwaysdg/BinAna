@@ -8,8 +8,6 @@ import (
 	"strings"
 )
 
-// writeHex prints data in the classic 16-byte hex and ASCII layout.
-// base is added to each row's displayed offset.
 func writeHex(w io.Writer, base uint64, data []byte) {
 	width := 8
 	if len(data) > 0 && base+uint64(len(data)-1) > 0xffffffff {
@@ -93,12 +91,10 @@ func hexSection(w io.Writer, f *elf.File, s settings) error {
 	var summary string
 	if compressed {
 		base = uint64(s.skip)
-		summary = fmt.Sprintf("dumped %d of %d uncompressed bytes of %s starting at offset %#x",
-			len(data), len(blob), sec.Name, s.skip)
+		summary = fmt.Sprintf("dumped %d of %d uncompressed bytes of %s starting at offset %#x", len(data), len(blob), sec.Name, s.skip)
 	} else {
 		base = sec.Offset + uint64(s.skip)
-		summary = fmt.Sprintf("dumped %d of %d bytes of %s starting at file offset %#x",
-			len(data), len(blob), sec.Name, base)
+		summary = fmt.Sprintf("dumped %d of %d bytes of %s starting at file offset %#x", len(data), len(blob), sec.Name, base)
 	}
 	fmt.Fprintf(w, "Hex dump of %s\n", sec.Name)
 	writeHex(w, base, data)
