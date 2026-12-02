@@ -13,8 +13,8 @@ go build -o binana .
 ## Usage
 
 ```
-binana <file>
-binana <command> [flags] <file>
+./binana <file>
+./binana <command> [flags] <file>
 ```
 
 `info` is the default command.
