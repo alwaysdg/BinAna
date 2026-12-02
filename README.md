@@ -1,6 +1,6 @@
 # BinAna
 
-BinAna prints the header, program headers, sections, symbols, shared libraries, printable strings, and a hex dump of an ELF
+BinAna prints the header, program headers, sections, symbols, shared libraries, printable strings, and a hex dump of an ELF file.
 
 ## Build
 
